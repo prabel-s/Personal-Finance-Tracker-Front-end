@@ -62,8 +62,9 @@ axiosClient.interceptors.response.use(
       const refresh = localStorage.getItem('refresh_token');
       if (refresh) {
         try {
+          const apiUrl = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
           // Perform refreshing using fresh axios instance to avoid infinite loop
-          const response = await axios.post('http://127.0.0.1:8000/api/auth/token/refresh/', {
+          const response = await axios.post(`${apiUrl}/api/auth/token/refresh/`, {
             refresh: refresh,
           });
           const { access } = response.data;
